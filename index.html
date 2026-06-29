@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aulian M. Fathan — Senior Full-Stack Engineer & Tech Lead</title>
+<meta name="description" content="Aulian Miftahul Fathan — Senior Full-Stack Engineer, IT Business Analyst & Tech Lead with 9+ years building enterprise web apps in .NET Core, ReactJS, SQL Server & Odoo. Available for freelance and full-time roles." />
+<meta name="author" content="Aulian Miftahul Fathan" />
+
+<!-- Open Graph (LinkedIn / social share) -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Aulian M. Fathan — Senior Full-Stack Engineer & Tech Lead" />
+<meta property="og:description" content="9+ years building enterprise web apps. .NET Core · ReactJS · SQL Server · Odoo. Open for freelance & full-time." />
+<meta property="og:locale" content="en_US" />
+
+<link rel="icon" type="image/png" href="assets/logo.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============ DESIGN TOKENS (Dark OLED — UI-UX-Pro-Max) ============ */
+  :root {
+    --color-primary: #1E293B;
+    --color-on-primary: #FFFFFF;
+    --color-secondary: #334155;
+    --color-accent: #22D3EE;
+    --color-accent-soft: rgba(34, 197, 94, 0.12);
+    --color-accent-hover: #06B6D4;
+    --color-bg: #0F172A;
+    --color-bg-elev: #131c30;
+    --color-fg: #F8FAFC;
+    --color-muted: #272F42;
+    --color-muted-fg: #94A3B8;
+    --color-border: #1f2a40;
+    --color-border-strong: #334155;
+
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --r-sm: 8px;
+    --r-md: 14px;
+    --r-lg: 22px;
+    --r-full: 999px;
+
+    --max: 1180px;
+    --pad-x: clamp(20px, 5vw, 48px);
+
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+    --shadow-md: 0 8px 30px rgba(0,0,0,.45);
+    --shadow-glow: 0 0 0 1px rgba(34,211,238,.35), 0 8px 40px rgba(34,211,238,.18);
+
+    --ease: cubic-bezier(.22,.61,.36,1);
+    --t-fast: 160ms;
+    --t-mid: 260ms;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    line-height: 1.65;
+    font-size: 16px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ambient background */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60vw 60vw at 80% -10%, rgba(34,211,238,.10), transparent 60%),
+      radial-gradient(50vw 50vw at 0% 30%, rgba(51,65,85,.30), transparent 55%);
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  ::selection { background: var(--color-accent); color: #021018; }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--pad-x); position: relative; z-index: 1; }
+  .mono { font-family: var(--font-mono); }
+  .accent { color: var(--color-accent); }
+
+  /* ============ NAV ============ */
+  header.nav {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(14px);
+    background: rgba(15,23,42,.72);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--t-mid) var(--ease), background var(--t-mid) var(--ease);
+  }
+  header.nav.scrolled { border-bottom-color: var(--color-border); background: rgba(15,23,42,.9); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.02em; }
+  .brand .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 12px var(--color-accent); }
+  .brand .brand-logo { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; filter: drop-shadow(0 0 8px rgba(34,211,238,.35)); }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a {
+    padding: 9px 14px; border-radius: var(--r-full); font-size: 14px; font-weight: 500;
+    color: var(--color-muted-fg); transition: color var(--t-fast), background var(--t-fast);
+  }
+  .nav-links a:hover { color: var(--color-fg); background: var(--color-muted); }
+  .nav-links a.cta {
+    background: var(--color-accent); color: #021018; font-weight: 600;
+  }
+  .nav-links a.cta:hover { background: var(--color-accent-hover); color: #021018; }
+  .nav-toggle { display: none; background: none; border: 1px solid var(--color-border-strong); color: var(--color-fg);
+    width: 42px; height: 42px; border-radius: var(--r-sm); cursor: pointer; align-items: center; justify-content: center; }
+  .nav-toggle svg { width: 22px; height: 22px; }
+  .nav-links.mobile { display: none; }
+
+  @media (max-width: 860px) {
+    .nav-links.desktop { display: none; }
+    .nav-toggle { display: inline-flex; }
+    .nav-links.mobile {
+      display: flex;
+      position: fixed; inset: 68px 0 auto 0; flex-direction: column; align-items: stretch; gap: 4px;
+      background: var(--color-bg-elev); border-bottom: 1px solid var(--color-border); padding: 14px var(--pad-x);
+      transform: translateY(-130%); transition: transform var(--t-mid) var(--ease); z-index: 99;
+    }
+    .nav-links.mobile.open { transform: translateY(0); }
+    .nav-links.mobile a { padding: 13px 14px; }
+  }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+    padding: 13px 22px; border-radius: var(--r-full); font-weight: 600; font-size: 15px;
+    border: 1px solid transparent; transition: transform var(--t-fast) var(--ease), background var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+    white-space: nowrap;
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--color-accent); color: #021018; box-shadow: var(--shadow-glow); }
+  .btn-primary:hover { background: var(--color-accent-hover); transform: translateY(-2px); }
+  .btn-ghost { background: var(--color-muted); color: var(--color-fg); border-color: var(--color-border-strong); }
+  .btn-ghost:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-2px); }
+
+  /* ============ SECTION PRIMS ============ */
+  section { padding: clamp(64px, 9vw, 120px) 0; position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 13px;
+    text-transform: uppercase; letter-spacing: .14em; color: var(--color-accent);
+    background: var(--color-accent-soft); padding: 6px 14px; border-radius: var(--r-full); margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+  h2.section-title { font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  .section-head { max-width: 640px; margin-bottom: 52px; }
+  .section-head p { color: var(--color-muted-fg); margin-top: 16px; font-size: 17px; }
+
+  /* ============ HERO ============ */
+  .hero { padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(48px, 7vw, 88px); }
+  .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+  .hero-id { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+  .hero-avatar {
+    width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; object-fit: cover;
+    border: 2px solid var(--color-accent); padding: 2px; background: var(--color-bg);
+    box-shadow: 0 0 0 4px rgba(34,211,238,.12), 0 6px 24px rgba(34,211,238,.22);
+  }
+  .hero-id .who b { font-size: 16px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 7px; }
+  .hero-id .who b svg { width: 17px; height: 17px; color: var(--color-accent); }
+  .hero-id .who small { color: var(--color-muted-fg); font-size: 13.5px; }
+
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: var(--r-full);
+    background: var(--color-accent-soft); border: 1px solid rgba(34,211,238,.3); font-size: 13.5px; font-weight: 500; color: #a5f3fc;
+    margin-bottom: 26px;
+  }
+  .status-pill .live { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 0 rgba(34,211,238,.6); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(34,211,238,.55)} 70%{box-shadow:0 0 0 10px rgba(34,211,238,0)} 100%{box-shadow:0 0 0 0 rgba(34,211,238,0)} }
+
+  .hero h1 { font-size: clamp(38px, 6.6vw, 70px); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; }
+  .hero h1 .grad {
+    background: linear-gradient(100deg, var(--color-accent), #38BDF8 60%, #818CF8);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 28px rgba(34,211,238,.25);
+  }
+  .hero .role { font-size: clamp(17px, 2.4vw, 22px); color: var(--color-muted-fg); margin-top: 22px; font-weight: 500; }
+  .hero .role .typed { color: var(--color-fg); border-right: 2px solid var(--color-accent); padding-right: 3px; }
+  .hero .lede { color: var(--color-muted-fg); font-size: 17px; margin-top: 22px; max-width: 540px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; color: var(--color-muted-fg); font-size: 14.5px; }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-meta svg { width: 17px; height: 17px; color: var(--color-accent); }
+
+  /* hero card (code/terminal vibe) */
+  .hero-card {
+    background: linear-gradient(180deg, var(--color-bg-elev), #0d1424);
+    border: 1px solid var(--color-border); border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md); overflow: hidden;
+  }
+  .hero-card .bar { display: flex; align-items: center; gap: 7px; padding: 14px 18px; border-bottom: 1px solid var(--color-border); }
+  .hero-card .bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .hero-card .bar i:nth-child(1){background:#ef4444}.hero-card .bar i:nth-child(2){background:#f59e0b}.hero-card .bar i:nth-child(3){background:var(--color-accent)}
+  .hero-card .bar span { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--color-muted-fg); }
+  .hero-card .body { padding: 22px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.9; }
+  .hero-card .body .k { color: #7dd3fc; } .hero-card .body .s { color: #38BDF8; } .hero-card .body .c { color: var(--color-muted-fg); } .hero-card .body .n { color: #fbbf24; }
+
+  @media (max-width: 940px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-card { order: -1; max-width: 460px; }
+  }
+
+  /* ============ STATS ============ */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 60px; }
+  .stat {
+    background: var(--color-bg-elev); border: 1px solid var(--color-border); border-radius: var(--r-md);
+    padding: 26px 22px; transition: border-color var(--t-mid), transform var(--t-mid);
+  }
+  .stat:hover { border-color: var(--color-accent); transform: translateY(-4px); }
+  .stat .num { font-size: clamp(30px, 4vw, 42px); font-weight: 800; letter-spacing: -.03em; color: var(--color-fg); }
+  .stat .num .accent { color: var(--color-accent); }
+  .stat .lbl { color: var(--color-muted-fg); font-size: 14px; margin-top: 6px; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ============ SERVICES ============ */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px){ .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--color-bg-elev); border: 1px solid var(--color-border); border-radius: var(--r-lg);
+    padding: 30px; transition: border-color var(--t-mid), transform var(--t-mid), box-shadow var(--t-mid);
+  }
+  .card:hover { border-color: var(--color-border-strong); transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .card .ico {
+    width: 52px; height: 52px; border-radius: var(--r-md); display: grid; place-items: center;
+    background: var(--color-accent-soft); color: var(--color-accent); margin-bottom: 20px;
+  }
+  .card .ico svg { width: 26px; height: 26px; }
+  .card h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  .card p { color: var(--color-muted-fg); margin-top: 10px; font-size: 15px; }
+  .card ul { list-style: none; margin-top: 16px; display: grid; gap: 9px; }
+  .card ul li { display: flex; gap: 10px; font-size: 14px; color: #cbd5e1; }
+  .card ul li svg { width: 17px; height: 17px; color: var(--color-accent); flex-shrink: 0; margin-top: 3px; }
+
+  /* ============ SKILLS ============ */
+  .skill-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 820px){ .skill-wrap { grid-template-columns: 1fr; } }
+  .skill-group { background: var(--color-bg-elev); border: 1px solid var(--color-border); border-radius: var(--r-lg); padding: 26px 28px; }
+  .skill-group h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--color-muted-fg); margin-bottom: 18px; font-family: var(--font-mono); }
+  .skill-row { margin-bottom: 16px; }
+  .skill-row:last-child { margin-bottom: 0; }
+  .skill-row .top { display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 7px; }
+  .skill-row .top b { font-weight: 600; }
+  .skill-row .top span { color: var(--color-muted-fg); font-family: var(--font-mono); font-size: 12.5px; }
+  .bar-track { height: 7px; background: var(--color-muted); border-radius: var(--r-full); overflow: hidden; }
+  .bar-fill { height: 100%; width: 0; border-radius: var(--r-full); background: linear-gradient(90deg, var(--color-accent), #38BDF8); transition: width 1.1s var(--ease); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .tag { padding: 8px 15px; border-radius: var(--r-full); background: var(--color-muted); border: 1px solid var(--color-border); font-size: 13.5px; font-weight: 500; color: #cbd5e1; transition: border-color var(--t-fast), color var(--t-fast); font-family: var(--font-mono); }
+  .tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+  /* ============ TIMELINE ============ */
+  .timeline { position: relative; margin-top: 10px; }
+  .timeline::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: var(--color-border-strong); }
+  .tl-item { position: relative; padding-left: 44px; padding-bottom: 36px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ""; position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-bg); border: 3px solid var(--color-accent); box-shadow: 0 0 0 4px rgba(34,211,238,.12); }
+  .tl-item .when { font-family: var(--font-mono); font-size: 12.5px; color: var(--color-accent); letter-spacing: .03em; }
+  .tl-item h3 { font-size: 19px; font-weight: 700; margin-top: 5px; letter-spacing: -.02em; }
+  .tl-item .co { color: var(--color-fg); font-weight: 500; font-size: 15px; margin-top: 2px; }
+  .tl-item .co small { color: var(--color-muted-fg); font-weight: 400; }
+  .tl-item p { color: var(--color-muted-fg); font-size: 14.5px; margin-top: 10px; }
+  .tl-item .stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .tl-item .stack span { font-family: var(--font-mono); font-size: 12px; color: #94a3b8; background: var(--color-muted); padding: 4px 10px; border-radius: var(--r-sm); }
+
+  /* ============ PROJECTS ============ */
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+  .filter-btn {
+    padding: 9px 18px; border-radius: var(--r-full); background: var(--color-muted); border: 1px solid var(--color-border);
+    color: var(--color-muted-fg); font-size: 14px; font-weight: 500; cursor: pointer; transition: all var(--t-fast);
+  }
+  .filter-btn:hover { color: var(--color-fg); border-color: var(--color-border-strong); }
+  .filter-btn.active { background: var(--color-accent); color: #021018; border-color: var(--color-accent); font-weight: 600; }
+
+  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 960px){ .proj-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px){ .proj-grid { grid-template-columns: 1fr; } }
+  .proj {
+    background: var(--color-bg-elev); border: 1px solid var(--color-border); border-radius: var(--r-lg); overflow: hidden;
+    transition: border-color var(--t-mid), transform var(--t-mid), box-shadow var(--t-mid);
+    display: flex; flex-direction: column;
+  }
+  .proj:hover { border-color: var(--color-accent); transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .proj.hide { display: none; }
+  .proj .thumb { height: 132px; position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--color-border); }
+  .proj .thumb svg { width: 56px; height: 56px; color: rgba(248,250,252,.9); position: relative; z-index: 1; }
+  .proj .thumb .badge { position: absolute; top: 12px; right: 12px; z-index: 2; font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: var(--r-full); background: rgba(15,23,42,.7); border: 1px solid var(--color-border-strong); color: #cbd5e1; }
+  .proj .pbody { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+  .proj h3 { font-size: 17.5px; font-weight: 700; letter-spacing: -.02em; }
+  .proj p { color: var(--color-muted-fg); font-size: 14px; margin-top: 8px; flex: 1; }
+  .proj .pstack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .proj .pstack span { font-family: var(--font-mono); font-size: 11.5px; color: #7dd3e6; background: var(--color-accent-soft); padding: 3px 9px; border-radius: var(--r-sm); }
+
+  /* founder/saas highlight */
+  .saas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px){ .saas-grid { grid-template-columns: 1fr; } }
+  .saas {
+    background: linear-gradient(165deg, var(--color-bg-elev), #0d1424); border: 1px solid var(--color-border);
+    border-radius: var(--r-lg); padding: 28px; transition: border-color var(--t-mid), transform var(--t-mid);
+  }
+  .saas:hover { border-color: var(--color-accent); transform: translateY(-5px); }
+  .saas .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .saas .logo { width: 46px; height: 46px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--color-accent-soft); color: var(--color-accent); }
+  .saas .logo svg { width: 24px; height: 24px; }
+  .saas .state { font-family: var(--font-mono); font-size: 11px; padding: 5px 11px; border-radius: var(--r-full); border: 1px solid var(--color-border-strong); color: var(--color-muted-fg); }
+  .saas .state.live { color: var(--color-accent); border-color: rgba(34,211,238,.4); background: var(--color-accent-soft); }
+  .saas h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  .saas .cat { font-family: var(--font-mono); font-size: 12px; color: var(--color-muted-fg); margin-top: 3px; }
+  .saas .cat a { color: var(--color-accent); font-weight: 500; transition: color var(--t-fast); }
+  .saas .cat a:hover { color: var(--color-fg); text-decoration: underline; }
+  .saas p { color: var(--color-muted-fg); font-size: 14.5px; margin-top: 12px; }
+
+  /* ============ ABOUT ============ */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 880px){ .about-grid { grid-template-columns: 1fr; gap: 36px; } }
+  .about-grid p { color: #cbd5e1; font-size: 16.5px; margin-bottom: 18px; }
+  .about-grid p strong { color: var(--color-fg); }
+  .quote {
+    background: var(--color-bg-elev); border: 1px solid var(--color-border); border-left: 3px solid var(--color-accent);
+    border-radius: var(--r-md); padding: 26px 28px;
+  }
+  .quote p { font-size: 16px; font-style: italic; color: #e2e8f0; }
+  .quote .by { margin-top: 16px; font-style: normal; font-size: 14px; color: var(--color-muted-fg); }
+  .quote .by b { color: var(--color-fg); font-weight: 600; }
+
+  .extras { display: grid; gap: 12px; margin-top: 6px; }
+  .extra-item { display: flex; gap: 14px; align-items: flex-start; background: var(--color-bg-elev); border: 1px solid var(--color-border); border-radius: var(--r-md); padding: 16px 18px; }
+  .extra-item .ei { width: 38px; height: 38px; border-radius: var(--r-sm); background: var(--color-accent-soft); color: var(--color-accent); display: grid; place-items: center; flex-shrink: 0; }
+  .extra-item .ei svg { width: 19px; height: 19px; }
+  .extra-item b { font-size: 14.5px; font-weight: 600; }
+  .extra-item small { display: block; color: var(--color-muted-fg); font-size: 13px; margin-top: 2px; }
+
+  /* ============ CONTACT ============ */
+  .contact { text-align: center; }
+  .contact-box {
+    background: linear-gradient(165deg, var(--color-bg-elev), #0d1424); border: 1px solid var(--color-border);
+    border-radius: var(--r-lg); padding: clamp(40px, 6vw, 72px); position: relative; overflow: hidden;
+  }
+  .contact-box::before { content: ""; position: absolute; inset: 0; background: radial-gradient(40vw 30vw at 50% -20%, rgba(34,211,238,.15), transparent 60%); pointer-events: none; }
+  .contact-box h2 { font-size: clamp(28px, 4.6vw, 46px); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; position: relative; }
+  .contact-box p { color: var(--color-muted-fg); font-size: 17px; margin-top: 16px; max-width: 520px; margin-inline: auto; position: relative; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 34px; position: relative; }
+
+  /* ============ FOOTER ============ */
+  footer.site { border-top: 1px solid var(--color-border); padding: 36px 0; }
+  .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .foot .copy { color: var(--color-muted-fg); font-size: 13.5px; }
+  .foot .socials { display: flex; gap: 10px; }
+  .foot .socials a {
+    width: 42px; height: 42px; border-radius: var(--r-sm); display: grid; place-items: center;
+    background: var(--color-muted); border: 1px solid var(--color-border); color: var(--color-muted-fg);
+    transition: all var(--t-fast);
+  }
+  .foot .socials a:hover { color: var(--color-accent); border-color: var(--color-accent); transform: translateY(-3px); }
+  .foot .socials svg { width: 20px; height: 20px; }
+
+  /* ============ SCROLL REVEAL ============ */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce){ .reveal { opacity: 1; transform: none; } }
+
+  /* back-to-top */
+  .totop { position: fixed; right: 22px; bottom: 22px; z-index: 90; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--color-accent); color: #021018; border: none; display: grid; place-items: center; cursor: pointer;
+    box-shadow: var(--shadow-glow); opacity: 0; pointer-events: none; transform: translateY(12px); transition: all var(--t-mid); }
+  .totop.show { opacity: 1; pointer-events: auto; transform: none; }
+  .totop svg { width: 22px; height: 22px; }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><img class="brand-logo" src="assets/logo.png" alt="Corevant Solutions logo" width="34" height="34" onerror="this.style.display='none'" /> Aulian&nbsp;M.&nbsp;Fathan</a>
+    <nav class="nav-links desktop">
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="cta">Hire Me</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="nav-links mobile" id="mobileNav">
+    <a href="#services">Services</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="cta">Hire Me</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-id">
+        <img class="hero-avatar" src="assets/fathan.jpg" alt="Photo of Aulian Miftahul Fathan" width="76" height="76" loading="eager" />
+        <div class="who">
+          <b>Aulian Miftahul Fathan
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Verified"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z" opacity=".25"/><path d="m10.6 13.6-2.1-2.1-1.4 1.4 3.5 3.5 6-6-1.4-1.4-4.6 4.6Z"/></svg>
+          </b>
+          <small>Development Team Lead @ Nokia · IT Business Analyst</small>
+        </div>
+      </div>
+      <span class="status-pill"><span class="live"></span> Open to freelance &amp; full-time roles</span>
+      <h1>Senior Full-Stack <span class="grad">Engineer</span> &amp; Tech Lead</h1>
+      <p class="role">I build <span class="typed" id="typed">enterprise web apps</span></p>
+      <p class="lede">9+ years turning messy business processes into reliable software. I bridge the gap between stakeholders and code — from requirements to architecture to shipped product. .NET Core · ReactJS · SQL Server · Odoo.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+          Let's work together
+        </a>
+        <a href="#work" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          View my work
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> West Java, Indonesia</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg> Remote / Hybrid / On-site</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg> EF SET English B2</span>
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+      <div class="bar"><i></i><i></i><i></i><span>fathan.ts</span></div>
+      <div class="body">
+<span class="k">const</span> <span class="s">fathan</span> = {<br>
+&nbsp;&nbsp;role: <span class="s">"Tech Lead @ Nokia"</span>,<br>
+&nbsp;&nbsp;experience: <span class="n">9</span>, <span class="c">// years</span><br>
+&nbsp;&nbsp;stack: [<span class="s">".NET Core"</span>, <span class="s">"React"</span>, <span class="s">"SQL"</span>],<br>
+&nbsp;&nbsp;also: [<span class="s">"Odoo"</span>, <span class="s">"Laravel"</span>, <span class="s">"Python"</span>],<br>
+&nbsp;&nbsp;founder_of: <span class="n">3</span>, <span class="c">// SaaS products</span><br>
+&nbsp;&nbsp;ships: <span class="k">true</span>,<br>
+};
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-count="9" data-suffix="+">0</div><div class="lbl">Years of experience</div></div>
+      <div class="stat reveal"><div class="num" data-count="20" data-suffix="+">0</div><div class="lbl">Systems delivered</div></div>
+      <div class="stat reveal"><div class="num" data-count="3" data-suffix="">0</div><div class="lbl">SaaS products founded</div></div>
+      <div class="stat reveal"><div class="num" data-count="6" data-suffix="+">0</div><div class="lbl">Industries served</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What I do</span>
+      <h2 class="section-title">Services I offer</h2>
+      <p>Full-cycle delivery — from understanding your business problem to a deployed, maintainable system. Hire me for one piece or the whole journey.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg></div>
+        <h3>Full-Stack Web Apps</h3>
+        <p>End-to-end business applications built to last — clean architecture, solid data models, real performance.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> .NET Core + ReactJS frontends</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> SQL Server / MySQL schema design</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> REST APIs &amp; integrations</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+        <h3>Business Analysis &amp; System Design</h3>
+        <p>I translate vague requirements into precise specs, flowcharts, and DB schemas your team can build from.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Requirements gathering</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Use cases &amp; system flowcharts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Process optimization</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Custom Odoo Development</h3>
+        <p>Full-custom Odoo — not stock screens. I rebuild the front end with <strong>OWL &amp; JavaScript</strong> so Odoo feels modern, interactive and intuitive instead of boring.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Custom OWL components &amp; JS widgets</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Bespoke modules: HIS, project mgmt, P2P, manufacturing</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Reimagined UX on top of the Odoo backend</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Toolbox</span>
+      <h2 class="section-title">Skills &amp; tech stack</h2>
+      <p>Production-grade across the stack, with deep roots in enterprise .NET and a foot firmly in modern React.</p>
+    </div>
+    <div class="skill-wrap">
+      <div class="skill-group reveal">
+        <h4>// Core proficiency</h4>
+        <div class="skill-row"><div class="top"><b>.NET / .NET Core</b><span>Expert</span></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
+        <div class="skill-row"><div class="top"><b>ReactJS / JavaScript</b><span>Expert</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+        <div class="skill-row"><div class="top"><b>SQL Server / T-SQL</b><span>Expert</span></div><div class="bar-track"><div class="bar-fill" data-w="92"></div></div></div>
+        <div class="skill-row"><div class="top"><b>Odoo — Full Custom (OWL/JS)</b><span>Advanced</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+        <div class="skill-row"><div class="top"><b>Laravel / Python</b><span>Proficient</span></div><div class="bar-track"><div class="bar-fill" data-w="65"></div></div></div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>// Stack &amp; tooling</h4>
+        <div class="tags">
+          <span class="tag">.NET Core</span><span class="tag">ASP.NET MVC</span><span class="tag">ReactJS</span>
+          <span class="tag">JavaScript</span><span class="tag">KnockoutJS</span><span class="tag">SQL Server</span>
+          <span class="tag">MySQL</span><span class="tag">SSMS</span><span class="tag">SSRS</span><span class="tag">SSIS</span>
+          <span class="tag">Odoo</span><span class="tag">OWL Framework</span><span class="tag">QWeb</span><span class="tag">PostgreSQL</span><span class="tag">Laravel</span><span class="tag">Python</span>
+          <span class="tag">Windows Forms</span><span class="tag">Visual Studio</span><span class="tag">VS Code</span>
+          <span class="tag">Whimsical</span><span class="tag">MS Visio</span>
+        </div>
+        <h4 style="margin-top:26px">// What I bring</h4>
+        <div class="tags">
+          <span class="tag">Team Leadership</span><span class="tag">Business Analysis</span>
+          <span class="tag">System Architecture</span><span class="tag">Requirements</span>
+          <span class="tag">DB Design</span><span class="tag">Product Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Career</span>
+      <h2 class="section-title">Where I've worked</h2>
+      <p>From hands-on developer to business analyst to leading a development team at Nokia — and now founding my own products.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="when">AUG 2023 — PRESENT</div>
+        <h3>Development Team Lead</h3>
+        <div class="co">Nokia Solutions Network <small>· Jakarta, Indonesia</small></div>
+        <p>Lead development teams and own delivery timelines. Gather requirements directly from users and turn them into shipped web apps. Design DB schemas, use cases and system flowcharts.</p>
+        <div class="stack"><span>.NET Core</span><span>ReactJS</span><span>SQL Server</span><span>SSMS</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">DEC 2020 — JUL 2023</div>
+        <h3>Senior Software Engineer · Full-Stack</h3>
+        <div class="co">Nokia Solutions Network <small>· Central Jakarta</small></div>
+        <p>Analyzed business processes and built applications from system design. Delivered the Integrated Site Activity &amp; Audit System for telecom operations.</p>
+        <div class="stack"><span>.NET</span><span>.NET Core</span><span>ReactJS</span><span>SQL Server</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">AUG 2020 — DEC 2020</div>
+        <h3>Functional Analyst</h3>
+        <div class="co">PT Porto Indonesia Sejahtera <small>· Jakarta Utara</small></div>
+        <p>Identified and solved business-process inefficiencies through IT. Authored spec docs and worked alongside the dev team on a Procure-to-Pay Odoo rollout.</p>
+        <div class="stack"><span>Odoo</span><span>MS Visio</span><span>MS Office</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">AUG 2019 — MAR 2020</div>
+        <h3>Senior C# / .NET Developer</h3>
+        <div class="co">SatNetCom (SNC Technologies) <small>· Bandung</small></div>
+        <p>Built new features and optimized application performance across desktop and ERP systems.</p>
+        <div class="stack"><span>.NET Windows Forms</span><span>Odoo</span><span>SQL Server</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">OCT 2016 — AUG 2019</div>
+        <h3>Business Analyst &amp; System Development Staff</h3>
+        <div class="co">PT Indonesia Epson Industry <small>· Bekasi</small></div>
+        <p>Full cycle: requirements gathering, system design, development and QA for manufacturing systems — subassy, outgoing QC and warehouse modules.</p>
+        <div class="stack"><span>Odoo</span><span>ASP.NET MVC</span><span>KnockoutJS</span><span>SSRS</span><span>SSIS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDER / SAAS ============ -->
+<section id="ventures">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Founder</span>
+      <h2 class="section-title">Products I'm building</h2>
+      <p>Beyond client work, I design, build and ship my own SaaS — as engineer, architect and product designer.</p>
+    </div>
+    <div class="saas-grid">
+      <div class="saas reveal">
+        <div class="row">
+          <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
+          <span class="state live">Active Dev</span>
+        </div>
+        <h3>ProjectOps</h3>
+        <div class="cat"><a href="https://corevantsolutions.com" target="_blank" rel="noopener">Corevant Solutions</a> · Project Ops Platform</div>
+        <p>Project &amp; operations management for project-based businesses. First vertical: AC service management. Gantt, WBS, invoicing, client portal. Role: Director &amp; lead engineer.</p>
+      </div>
+      <div class="saas reveal">
+        <div class="row">
+          <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <span class="state live">Active Sales</span>
+        </div>
+        <h3>LENTERA</h3>
+        <div class="cat"><a href="https://corevantsolutions.com" target="_blank" rel="noopener">Corevant Solutions</a> · School Management SaaS</div>
+        <p>Web + mobile platform for private schools: payroll, e-Rapor, LMS, parent portal and pocket-money management. Role-based access across teachers, homeroom and parents.</p>
+      </div>
+      <div class="saas reveal">
+        <div class="row">
+          <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+          <span class="state">MVP Planning</span>
+        </div>
+        <h3>KosKita</h3>
+        <div class="cat"><a href="https://corevantsolutions.com" target="_blank" rel="noopener">Corevant Solutions</a> · Property Management SaaS</div>
+        <p>Management platform for small Indonesian boarding-house &amp; rental owners. Automated invoicing, maintenance tracking and asset management for 5–50 unit operators.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK / PORTFOLIO ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Portfolio</span>
+      <h2 class="section-title">Selected projects</h2>
+      <p>Enterprise systems shipped across healthcare, telecom, manufacturing, logistics, finance and education — including full-custom Odoo (OWL/JS).</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="filter-btn active" data-f="all">All</button>
+      <button class="filter-btn" data-f="odoo">Custom Odoo</button>
+      <button class="filter-btn" data-f="healthcare">Healthcare</button>
+      <button class="filter-btn" data-f="projectmgmt">Project Mgmt</button>
+      <button class="filter-btn" data-f="telecom">Telecom</button>
+      <button class="filter-btn" data-f="manufacturing">Manufacturing</button>
+      <button class="filter-btn" data-f="logistics">Logistics</button>
+      <button class="filter-btn" data-f="finance">Finance</button>
+      <button class="filter-btn" data-f="edtech">EdTech</button>
+    </div>
+
+    <div class="proj-grid" id="projGrid">
+      <article class="proj reveal" data-cat="odoo healthcare finance">
+        <div class="thumb" style="background:linear-gradient(135deg,#0c4a3e,#0f172a)">
+          <span class="badge">Custom Odoo · OWL</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 2a2 2 0 0 0-2 2v2H7a2 2 0 0 0-2 2v2H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V4a2 2 0 0 0-2-2z"/><path d="M12 9v6M9 12h6"/></svg>
+        </div>
+        <div class="pbody">
+          <h3>Hospital Information System (HIS)</h3>
+          <p>Full-custom Odoo HIS rebuilt with OWL &amp; JS for a modern, intuitive clinical UI. Covers inpatient &amp; outpatient management, pharmacy, EMR, registration, and finance/billing — end to end.</p>
+          <div class="pstack"><span>Odoo</span><span>OWL</span><span>JavaScript</span><span>PostgreSQL</span><span>Python</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="odoo projectmgmt finance">
+        <div class="thumb" style="background:linear-gradient(135deg,#1e3a5f,#0f172a)">
+          <span class="badge">Custom Odoo · OWL</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M3 3v18h18"/><path d="M7 16l3-4 3 2 4-6"/></svg>
+        </div>
+        <div class="pbody">
+          <h3>Project Management System</h3>
+          <p>Complete project &amp; operations platform on full-custom Odoo (OWL/JS). Planning, Gantt &amp; WBS, cost control, budgeting &amp; financing, resource allocation, milestone tracking and invoicing in one interactive workspace.</p>
+          <div class="pstack"><span>Odoo</span><span>OWL</span><span>JavaScript</span><span>PostgreSQL</span><span>Python</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="telecom">
+        <div class="thumb" style="background:linear-gradient(135deg,#1e3a5f,#0f172a)">
+          <span class="badge">2022–2025</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12" y2="20"/></svg>
+        </div>
+        <div class="pbody">
+          <h3>Integrated Site Activity &amp; Audit System</h3>
+          <p>BoQ management, site audit, document control, material &amp; warehouse management, and online document acceptance for telecom site operations.</p>
+          <div class="pstack"><span>.NET Core</span><span>ReactJS</span><span>SQL Server</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="edtech finance">
+        <div class="thumb" style="background:linear-gradient(135deg,#14532d,#0f172a)">
+          <span class="badge">2023–2024</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="pbody">
+          <h3>School Finance Module</h3>
+          <p>Finance and billing module for a private-school management platform, handling fees, invoicing and reporting.</p>
+          <div class="pstack"><span>ReactJS</span><span>.NET Core</span><span>MySQL</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="manufacturing">
+        <div class="thumb" style="background:linear-gradient(135deg,#3f2d14,#0f172a)">
+          <span class="badge">2016–2018</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20h20M4 20V8l5 3V8l5 3V8l5 3v9"/><path d="M9 20v-4h2v4"/></svg>
+        </div>
+        <div class="pbody">
+          <h3>Subassy Manufacturing System</h3>
+          <p>Sub-assembly production tracking and reporting on the factory floor at Epson, integrated with QC workflows.</p>
+          <div class="pstack"><span>ASP.NET MVC</span><span>KnockoutJS</span><span>SQL Server</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="manufacturing">
+        <div class="thumb" style="background:linear-gradient(135deg,#3f2d14,#0f172a)">
+          <span class="badge">2017–2019</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div class="pbody">
+          <h3>Outgoing QC System</h3>
+          <p>Outgoing quality-control inspection and pass/fail tracking before shipment, reducing manual paperwork.</p>
+          <div class="pstack"><span>ASP.NET MVC</span><span>KnockoutJS</span><span>SQL Server</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="manufacturing logistics">
+        <div class="thumb" style="background:linear-gradient(135deg,#1e3a5f,#0f172a)">
+          <span class="badge">2019–2020</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h18v4H3zM3 7v14h18V7M9 11h6"/></svg>
+        </div>
+        <div class="pbody">
+          <h3>Odoo Manufacturing — Footwear</h3>
+          <p>End-to-end Odoo manufacturing implementation for a footwear producer: BoM, work orders and inventory.</p>
+          <div class="pstack"><span>Odoo</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="logistics">
+        <div class="thumb" style="background:linear-gradient(135deg,#3b1e5f,#0f172a)">
+          <span class="badge">2019–2020</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7M5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>
+        </div>
+        <div class="pbody">
+          <h3>Warehouse &amp; Inventory Management</h3>
+          <p>Multi-warehouse inventory and stock-movement system on Odoo with real-time location tracking.</p>
+          <div class="pstack"><span>Odoo</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="logistics">
+        <div class="thumb" style="background:linear-gradient(135deg,#3b1e5f,#0f172a)">
+          <span class="badge">2021–2022</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7M5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>
+        </div>
+        <div class="pbody">
+          <h3>Warehouse Delivery Management</h3>
+          <p>Delivery and dispatch management with route handling and proof-of-delivery for a logistics operation.</p>
+          <div class="pstack"><span>ReactJS</span><span>.NET Core</span><span>SQL Server</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="finance">
+        <div class="thumb" style="background:linear-gradient(135deg,#14532d,#0f172a)">
+          <span class="badge">2017–2020</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 1.5-2.5 2.5"/></svg>
+        </div>
+        <div class="pbody">
+          <h3>P2P Procurement System</h3>
+          <p>Procure-to-Pay implementation on Odoo: purchase requisitions, approvals, vendor management and payment flows.</p>
+          <div class="pstack"><span>Odoo</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">About</span>
+      <h2 class="section-title">The short version</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a developer who evolved from a <strong>pure coder</strong> into a <strong>Business Analyst</strong>, then a <strong>Tech Lead</strong>, and now an <strong>entrepreneur</strong>. That path means I don't just write code — I understand the business problem underneath it.</p>
+        <p>My edge is <strong>bridging business and technical</strong>: sitting with stakeholders to untangle a messy process, then translating it into a clean system design that engineers can actually build. I've done this across healthcare, manufacturing, telecom, logistics, finance and education — and I specialise in <strong>full-custom Odoo</strong> rebuilt with OWL &amp; JS so it stops feeling like boring ERP.</p>
+        <p>Today I'm transitioning from employee to founder, running <strong>three active SaaS products</strong> while still leading a development team at Nokia. If you need someone who can own a project from <strong>requirements to shipped product</strong>, that's exactly what I do.</p>
+        <div class="quote" style="margin-top:24px">
+          <p>"Hard thinker. Detailed analysis. Good decision-making. Great leadership in collaboration between analyst and developer."</p>
+          <div class="by">— <b>Rengga Eko Riwanto</b>, IT Business Analyst &amp; QA, Agung Sedayu Group</div>
+        </div>
+      </div>
+      <div class="extras">
+        <div class="extra-item reveal">
+          <div class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div><b>B.Eng, Computer Engineering</b><small>Telkom University · 2012–2016</small></div>
+        </div>
+        <div class="extra-item reveal">
+          <div class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-6 0v4M5 9h14l1 12H4L5 9Z"/></svg></div>
+          <div><b>IEEE Published Author</b><small>Mapping algorithm for autonomous mobile robots · 2016</small></div>
+        </div>
+        <div class="extra-item reveal">
+          <div class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg></div>
+          <div><b>Robotics Award Winner</b><small>3rd Place Fire-Fighting Robot · Singapore Robotics finalist · INAICTA nominee</small></div>
+        </div>
+        <div class="extra-item reveal">
+          <div class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></div>
+          <div><b>English Proficiency</b><small>EF SET Certificate · B2 Upper-Intermediate</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2>Let's build something that ships.</h2>
+      <p>Available for freelance projects, contract work and full-time roles. Whether it's a fresh build or rescuing a stalled system — let's talk.</p>
+      <div class="contact-actions">
+        <a href="mailto:aulian26@gmail.com" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          aulian26@gmail.com
+        </a>
+        <a href="https://wa.me/6281282601805" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://www.linkedin.com/in/aulian-miftahul-fathan-1a9b68118/" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap foot">
+    <div class="copy">© <span id="year"></span> Aulian Miftahul Fathan — Senior Full-Stack Engineer &amp; Tech Lead.</div>
+    <div class="socials">
+      <a href="mailto:aulian26@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg></a>
+      <a href="https://www.linkedin.com/in/aulian-miftahul-fathan-1a9b68118/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg></a>
+      <a href="https://wa.me/6281282601805" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // nav scroll state + back-to-top
+  var nav = document.getElementById('nav'), toTop = document.getElementById('toTop');
+  function onScroll(){
+    var y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 12);
+    toTop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+  // mobile menu
+  var toggle = document.getElementById('navToggle'), mobileNav = document.getElementById('mobileNav');
+  toggle.addEventListener('click', function(){
+    var open = mobileNav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  mobileNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileNav.classList.remove('open'); toggle.setAttribute('aria-expanded', false); });
+  });
+
+  // reveal on scroll
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  // animated counters
+  var counters = document.querySelectorAll('[data-count]');
+  function animateCount(el){
+    var target = +el.getAttribute('data-count'), suffix = el.getAttribute('data-suffix') || '';
+    if (reduce){ el.textContent = target + suffix; return; }
+    var start = 0, dur = 1100, t0 = null;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var cObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ animateCount(e.target); cObs.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  counters.forEach(function(el){ cObs.observe(el); });
+
+  // skill bars
+  var bars = document.querySelectorAll('.bar-fill');
+  var bObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.style.width = e.target.getAttribute('data-w') + '%'; bObs.unobserve(e.target); } });
+  }, { threshold: 0.4 });
+  bars.forEach(function(el){ bObs.observe(el); });
+
+  // project filter
+  var filterBtns = document.querySelectorAll('.filter-btn'), projects = document.querySelectorAll('.proj');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-f');
+      projects.forEach(function(p){
+        var match = f === 'all' || (p.getAttribute('data-cat') || '').indexOf(f) > -1;
+        p.classList.toggle('hide', !match);
+      });
+    });
+  });
+
+  // typed role
+  var typedEl = document.getElementById('typed');
+  if (typedEl && !reduce){
+    var words = ['enterprise web apps', 'ERP & Odoo systems', '.NET + React platforms', 'SaaS products', 'systems that ship'];
+    var wi = 0, ci = 0, deleting = false;
+    function tick(){
+      var w = words[wi];
+      typedEl.textContent = w.substring(0, ci);
+      if (!deleting && ci < w.length){ ci++; setTimeout(tick, 70); }
+      else if (!deleting && ci === w.length){ deleting = true; setTimeout(tick, 1600); }
+      else if (deleting && ci > 0){ ci--; setTimeout(tick, 35); }
+      else { deleting = false; wi = (wi + 1) % words.length; setTimeout(tick, 350); }
+    }
+    setTimeout(tick, 900);
+  }
+})();
+</script>
+</body>
+</html>
